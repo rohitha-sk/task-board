@@ -5,9 +5,8 @@ import TaskForm from './handle-task-form/TaskForm';
 
 function TaskTable() {
     const[showTaskForm,setShowTaskForm] = useState(false);
- 
-
     const[tasks,setTasks] = useState([]);
+
 
      const handleMoveTask = (updatedTask) => {
         setTasks(prevTasks => 
@@ -26,6 +25,8 @@ function TaskTable() {
  const inProgressTasks = tasks.filter(task => task.status === 'inprogress');
  const doneTasks = tasks.filter(task => task.status === 'done');
 
+ console.log(todoTasks.length);
+
   return (
    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 p-8">
       <h1 className="text-4xl font-bold text-center text-white mb-8 tracking-wide">
@@ -38,10 +39,11 @@ function TaskTable() {
           <div className="bg-white/10 backdrop-blur-lg rounded-2xl p-4 border border-white/20">
             <h2 className="text-xl font-semibold text-white mb-4 pb-2 border-b border-white/20 flex items-center gap-2">
               <span className="w-3 h-3 bg-red-400 rounded-full"></span>
-              ToDo
+              ToDo     <span>{todoTasks.length}</span>
             </h2>
             <div className="space-y-4">
               {/* Task Card 1 */}
+          
              <Task tasks={todoTasks} onMoveTask={handleMoveTask} />
 
            
@@ -57,7 +59,7 @@ function TaskTable() {
           <div className="bg-white/10 backdrop-blur-lg rounded-2xl p-4 border border-white/20">
             <h2 className="text-xl font-semibold text-white mb-4 pb-2 border-b border-white/20 flex items-center gap-2">
               <span className="w-3 h-3 bg-yellow-400 rounded-full animate-pulse"></span>
-              InProgress
+              InProgress <span>{inProgressTasks.length}</span>
             </h2>
             <div className="space-y-4">
               {/* Task Card 1 */}
@@ -71,7 +73,7 @@ function TaskTable() {
           <div className="bg-white/10 backdrop-blur-lg rounded-2xl p-4 border border-white/20">
             <h2 className="text-xl font-semibold text-white mb-4 pb-2 border-b border-white/20 flex items-center gap-2">
               <span className="w-3 h-3 bg-green-400 rounded-full"></span>
-              Done
+              Done <span>{doneTasks.length}</span>
             </h2>
             <div className="space-y-4">
               {/* Task Card 1 */}

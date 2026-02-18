@@ -18,7 +18,6 @@ function TaskForm({ handleAddTask }) {
     };
     
     handleAddTask(newTask);
-    console.log("New Task Created:", newTask);
     reset();
   }
    
